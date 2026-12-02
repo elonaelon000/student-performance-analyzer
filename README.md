@@ -75,6 +75,16 @@ The uploaded file must contain:
 name,math,programming,statistics,study_hours
 ```
 
+For example, a small CSV with fictional student identifiers looks like this:
+
+```csv
+name,math,programming,statistics,study_hours
+Student A,90,85,88,10
+Student B,72,78,75,7
+```
+
+For real datasets, replace student names with pseudonyms before uploading. Avoid committing identifiable student records to the public repository, and upload data only when you have permission to use it.
+
 ## Dashboard Features
 
 The web interface displays:
