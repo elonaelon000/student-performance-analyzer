@@ -122,6 +122,16 @@ class StudentPerformanceAnalysisTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "must contain a number"):
             load_students(path)
 
+    def test_load_students_rejects_infinite_study_hours(self) -> None:
+        for hours in ("inf", "+inf", "-inf"):
+            with self.subTest(hours=hours):
+                uploaded = StringIO(
+                    "name,math,programming,statistics,study_hours\n"
+                    f"Ada,90,80,70,{hours}\n"
+                )
+                with self.assertRaisesRegex(ValueError, "must be finite"):
+                    load_students(uploaded)
+
     def test_load_students_rejects_negative_study_hours(self) -> None:
         path = self._write_csv(
             "name,math,programming,statistics,study_hours\n"
