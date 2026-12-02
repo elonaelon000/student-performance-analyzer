@@ -1,4 +1,4 @@
-from math import isnan
+from math import isfinite, isnan
 from pathlib import Path
 from typing import IO
 
@@ -51,6 +51,11 @@ def load_students(file_source: CsvSource) -> pd.DataFrame:
                 f"Row {row_number}: '{subject}' must be between "
                 f"{MIN_GRADE} and {MAX_GRADE}."
             )
+
+    nonfinite_hours = ~frame["study_hours"].map(isfinite)
+    if nonfinite_hours.any():
+        row_number = int(frame.index[nonfinite_hours][0]) + 2
+        raise ValueError(f"Row {row_number}: 'study_hours' must be finite.")
 
     negative_hours = frame["study_hours"] < 0
     if negative_hours.any():
