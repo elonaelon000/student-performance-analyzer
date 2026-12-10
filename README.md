@@ -100,6 +100,14 @@ The web interface displays:
 - interactive subject-performance and study-pattern charts
 - concise insight cards generated from the loaded dataset
 
+### Metric definitions
+
+- A student's overall average is the unweighted arithmetic mean of math, programming and statistics grades.
+- The class average is the mean of the students' overall averages.
+- A student passes when their overall average is at least 60; pass rate is the percentage of all loaded students meeting that threshold.
+- The minimum-average filter changes the ranking table, not the underlying dataset used to calculate the headline metrics.
+- Pearson correlation is calculated between study hours and overall average. It may be undefined when there are fewer than two students or one of the variables has no variation.
+
 Correlation is presented as an association in the available dataset and is not treated as proof of causation.
 
 ## Run the Command-Line Analyzer
@@ -127,7 +135,7 @@ Validation rules include:
 - required CSV columns must be present
 - names cannot be empty
 - grades must be numeric and between `0` and `100`
-- study hours must be numeric and cannot be negative
+- study hours must be numeric, finite and non-negative
 - malformed or empty CSV files produce readable errors
 
 ## Run the Tests
